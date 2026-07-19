@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6단원 총정리 퀴즈 · 직육면체의 부피와 겉넓이</title>
+<style>
+:root{--primary:#028090;--primary-dark:#05363D;--seafoam:#00A896;--mint:#02C39A;--ink:#1D2D35;--muted:#5F7078;--card:#EAF6F6;--line:#CBE7E7;--accent:#F96167;--accent-soft:#FDE8E9;--gold:#F9A826;--gold-soft:#FEF3DC;--ok:#0E9F6E;--ok-soft:#E3F5EE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:#F4FAFA;color:var(--ink);line-height:1.6}
+header{background:var(--primary-dark);color:#fff;padding:22px 18px;text-align:center}
+header .unit{color:var(--mint);font-size:13px;font-weight:700}
+header h1{font-size:clamp(19px,4vw,26px);margin-top:6px}
+main{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+.screen{display:none;animation:fade .3s}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:14px}
+.progress-wrap{background:var(--line);border-radius:999px;height:10px;margin-bottom:6px;overflow:hidden}
+.progress{background:linear-gradient(90deg,var(--seafoam),var(--mint));height:100%;width:0%;transition:width .3s;border-radius:999px}
+.pnum{font-size:13px;color:var(--muted);font-weight:700;text-align:right;margin-bottom:14px}
+.area-tag{display:inline-block;background:var(--card);color:var(--primary);border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:800;padding:3px 12px;margin-bottom:10px}
+.qtext{font-size:17px;font-weight:700;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;text-align:left;cursor:pointer;transition:.12s;width:100%}
+.opt:hover{border-color:var(--seafoam);background:var(--card)}
+.opt.sel-ok{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.sel-no{background:var(--accent-soft);border-color:var(--accent);font-weight:700}
+.opt.reveal{background:var(--ok-soft);border-color:var(--ok)}
+.opt:disabled{cursor:default;opacity:.9}
+.numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=number]{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px;width:170px}
+input[type=number]:focus{outline:2px solid var(--seafoam);border-color:var(--seafoam)}
+.unit-label{font-weight:800;color:var(--muted)}
+.btn{background:var(--primary);color:#fff;border:0;border-radius:12px;padding:12px 26px;font-size:15px;font-weight:800;cursor:pointer}
+.btn:hover{background:#026b78}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.expl{display:none;margin-top:16px;border-radius:12px;padding:14px 16px;font-size:14.5px}
+.expl.ok{display:block;background:var(--ok-soft)}
+.expl.no{display:block;background:var(--accent-soft)}
+.expl b{display:block;margin-bottom:4px}
+.next-wrap{margin-top:16px;text-align:right;display:none}
+.center{text-align:center}
+.big-score{font-size:52px;font-weight:900;color:var(--primary);line-height:1.2}
+.grade-msg{font-size:18px;font-weight:800;margin:8px 0 4px}
+.grade-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+table.review{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.review th,table.review td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+table.review th{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800}
+.pill.o{background:var(--ok-soft);color:var(--ok)}
+.pill.x{background:var(--accent-soft);color:#B33A3F}
+.start-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}
+.info-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.info-card .n{font-size:22px;font-weight:900;color:var(--primary)}
+.info-card .l{font-size:12.5px;color:var(--muted);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+@media(max-width:480px){.start-info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="unit">초등 수학 6-1 · 6단원 직육면체의 부피와 겉넓이</div>
+  <h1>🏆 단원 총정리 퀴즈</h1>
+</header>
+<main>
+
+<!-- 시작 화면 -->
+<section class="screen on" id="scr-start">
+  <div class="panel center">
+    <p style="font-size:15px">1차시부터 6차시까지 배운 내용을 모두 확인하는 퀴즈예요.<br>한 문제씩 풀고 바로 해설을 확인할 수 있어요.</p>
+    <div class="start-info">
+      <div class="info-card"><div class="n" id="total-n">15</div><div class="l">문항</div></div>
+      <div class="info-card"><div class="n">5</div><div class="l">영역 (개념·부피·단위·겉넓이·응용)</div></div>
+      <div class="info-card"><div class="n">∞</div><div class="l">다시 풀기 가능</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px">준비물: 연필과 연습장 (계산은 공책에!)</p>
+    <button class="btn" onclick="start()">퀴즈 시작하기 🚀</button>
+  </div>
+</section>
+
+<!-- 문제 화면 -->
+<section class="screen" id="scr-quiz">
+  <div class="progress-wrap"><div class="progress" id="bar"></div></div>
+  <div class="pnum" id="pnum"></div>
+  <div class="panel">
+    <span class="area-tag" id="area"></span>
+    <div class="qtext" id="qtext"></div>
+    <div id="qbody"></div>
+    <div class="expl" id="expl"></div>
+    <div class="next-wrap" id="next-wrap"><button class="btn" id="next-btn" onclick="next()">다음 문제 →</button></div>
+  </div>
+</section>
+
+<!-- 결과 화면 -->
+<section class="screen" id="scr-end">
+  <div class="panel center">
+    <div class="big-score" id="score-txt"></div>
+    <div class="grade-msg" id="grade-msg"></div>
+    <div class="grade-sub" id="grade-sub"></div>
+    <button class="btn gold" onclick="location.reload()">🔄 다시 풀기</button>
+  </div>
+  <div class="panel">
+    <h3 style="color:var(--primary);font-size:16px;margin-bottom:6px">📋 문제별 결과</h3>
+    <table class="review" id="review"></table>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px">틀린 문제는 해당 차시 학습 자료로 돌아가 다시 공부해 보세요!</p>
+  </div>
+</section>
+
+</main>
+<footer>엘리스 LXP 과목 「초등 수학 – 직육면체의 겉넓이와 부피를 구해요」 단원 총정리</footer>
+
+<script>
+// type: mc(객관식) / num(단답형)  ok: 정답 인덱스 or 수치
+const Q=[
+ {area:"개념 (1차시)",type:"mc",q:"어떤 물건이 공간에서 차지하는 크기를 무엇이라고 하나요?",
+  opts:["넓이","부피","둘레","무게"],ok:1,expl:"공간에서 차지하는 크기는 부피, 평면에서 차지하는 크기는 넓이입니다."},
+ {area:"개념 (1차시)",type:"mc",q:"1cm³는 어떤 도형의 부피인가요?",
+  opts:["한 변이 1cm인 정사각형","한 모서리가 1cm인 정육면체","한 모서리가 1cm인 직육면체","반지름이 1cm인 구"],ok:1,
+  expl:"한 모서리의 길이가 1cm인 정육면체의 부피를 1cm³(세제곱센티미터)라고 약속합니다."},
+ {area:"개념 (1차시)",type:"mc",q:"두 상자의 부피를 비교할 때 반드시 지켜야 하는 것은?",
+  opts:["무거운 물건으로 채운다","같은 단위(물건)로 채워 개수를 센다","서로 다른 물건으로 채운다","눈대중으로 어림한다"],ok:1,
+  expl:"단위가 다르면 개수를 비교할 수 없어요. 그래서 표준 단위 1cm³가 필요합니다."},
+ {area:"부피 (2차시)",type:"num",q:"가로 3cm, 세로 4cm, 높이 5cm인 직육면체의 부피는 몇 cm³인가요?",unit:"cm³",ok:60,
+  expl:"3 × 4 × 5 = 60(cm³). 부피 = 가로 × 세로 × 높이!"},
+ {area:"부피 (2차시)",type:"num",q:"한 모서리의 길이가 6cm인 정육면체의 부피는 몇 cm³인가요?",unit:"cm³",ok:216,
+  expl:"6 × 6 × 6 = 216(cm³). 정육면체는 한 모서리를 세 번 곱해요."},
+ {area:"부피 (2차시)",type:"mc",q:"직육면체의 가로, 세로, 높이를 각각 2배로 늘이면 부피는 몇 배가 되나요?",
+  opts:["2배","4배","6배","8배"],ok:3,expl:"2 × 2 × 2 = 8(배)가 됩니다."},
+ {area:"부피 (2차시)",type:"num",q:"부피가 140cm³이고 가로 7cm, 세로 5cm인 직육면체의 높이는 몇 cm인가요?",unit:"cm",ok:4,
+  expl:"140 ÷ (7 × 5) = 140 ÷ 35 = 4(cm). 부피를 밑면의 넓이로 나누면 높이!"},
+ {area:"단위 (3차시)",type:"mc",q:"1m³는 몇 cm³인가요?",
+  opts:["1,000cm³","10,000cm³","100,000cm³","1,000,000cm³"],ok:3,
+  expl:"1m = 100cm이므로 100 × 100 × 100 = 1,000,000(cm³)입니다."},
+ {area:"단위 (3차시)",type:"num",q:"8m³는 몇 cm³인가요?",unit:"cm³",ok:8000000,
+  expl:"8 × 1,000,000 = 8,000,000(cm³)"},
+ {area:"단위 (3차시)",type:"num",q:"2,500,000cm³는 몇 m³인가요? (소수로 답하기)",unit:"m³",ok:2.5,
+  expl:"2,500,000 ÷ 1,000,000 = 2.5(m³)"},
+ {area:"단위 (3차시)",type:"mc",q:"가로 2m, 세로 150cm, 높이 100cm인 직육면체의 부피는?",
+  opts:["3m³","30m³","300m³","30,000cm³"],ok:0,
+  expl:"단위를 m로 통일하면 2 × 1.5 × 1 = 3(m³). 단위가 섞여 있으면 먼저 통일해요!"},
+ {area:"겉넓이 (4차시)",type:"num",q:"가로 3cm, 세로 4cm, 높이 5cm인 직육면체의 겉넓이는 몇 cm²인가요?",unit:"cm²",ok:94,
+  expl:"(12 + 15 + 20) × 2 = 94(cm²). 부피 60cm³와 헷갈리지 마세요!"},
+ {area:"겉넓이 (4차시)",type:"mc",q:"한 모서리가 6cm인 정육면체의 겉넓이는?",
+  opts:["36cm²","216cm²","216cm³","196cm²"],ok:1,
+  expl:"(6×6) × 6 = 216(cm²). 부피 216cm³와 수는 같지만 단위가 달라요!"},
+ {area:"응용 (5차시)",type:"mc",q:"같은 상자 여러 개를 다른 모양으로 쌓았을 때 항상 같은 것은?",
+  opts:["겉넓이","부피","겉넓이와 부피 모두","둘 다 달라진다"],ok:1,
+  expl:"상자 개수가 같으면 부피는 변하지 않지만, 겉넓이는 맞닿는 면에 따라 달라집니다."},
+ {area:"응용 (6차시)",type:"mc",q:"부피가 64cm³인 직육면체 중 겉넓이가 가장 작은 것은?",
+  opts:["1×1×64","2×4×8","4×4×4","1×8×8"],ok:2,
+  expl:"정육면체(4×4×4)일 때 겉넓이가 96cm²로 가장 작아요. 정육면체에 가까울수록 겉넓이가 작아집니다!"},
+];
+
+let cur=0, score=0;
+const results=[];
+document.getElementById("total-n").textContent=Q.length;
+
+function start(){show("scr-quiz");render();}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");window.scrollTo(0,0);}
+
+function render(){
+ const q=Q[cur];
+ document.getElementById("bar").style.width=(cur/Q.length*100)+"%";
+ document.getElementById("pnum").textContent=(cur+1)+" / "+Q.length;
+ document.getElementById("area").textContent=q.area;
+ document.getElementById("qtext").textContent=(cur+1)+". "+q.q;
+ const body=document.getElementById("qbody");
+ const expl=document.getElementById("expl");
+ expl.className="expl";expl.innerHTML="";
+ document.getElementById("next-wrap").style.display="none";
+ if(q.type==="mc"){
+  body.innerHTML='<div class="opts">'+q.opts.map((o,i)=>`<button class="opt" id="opt-${i}" onclick="pick(${i})">${"①②③④"[i]} ${o}</button>`).join("")+'</div>';
+ }else{
+  body.innerHTML=`<div class="numrow"><input type="number" step="any" id="num-in" placeholder="답을 입력하세요"><span class="unit-label">${q.unit}</span><button class="btn" id="num-btn" onclick="pickNum()">확인</button></div>`;
+  setTimeout(()=>{const el=document.getElementById("num-in");el.focus();el.addEventListener("keydown",e=>{if(e.key==="Enter")pickNum();});},50);
+ }
+}
+
+function finishQ(isOk,q){
+ score+=isOk?1:0;
+ results.push({n:cur+1,area:q.area,ok:isOk});
+ const expl=document.getElementById("expl");
+ expl.className="expl "+(isOk?"ok":"no");
+ expl.innerHTML="<b>"+(isOk?"⭕ 정답이에요!":"❌ 아쉬워요!")+"</b>"+q.expl;
+ const nw=document.getElementById("next-wrap");
+ nw.style.display="block";
+ document.getElementById("next-btn").textContent=(cur===Q.length-1)?"결과 보기 🎉":"다음 문제 →";
+}
+
+function pick(i){
+ const q=Q[cur];
+ document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+ const isOk=i===q.ok;
+ document.getElementById("opt-"+i).classList.add(isOk?"sel-ok":"sel-no");
+ if(!isOk)document.getElementById("opt-"+q.ok).classList.add("reveal");
+ finishQ(isOk,q);
+}
+
+function pickNum(){
+ const q=Q[cur];
+ const inEl=document.getElementById("num-in");
+ const v=parseFloat(inEl.value);
+ if(isNaN(v)){inEl.focus();return;}
+ inEl.disabled=true;document.getElementById("num-btn").disabled=true;
+ const isOk=Math.abs(v-q.ok)<=0.0001;
+ finishQ(isOk,q);
+}
+
+function next(){
+ cur++;
+ if(cur<Q.length){render();}
+ else{end();}
+}
+
+function end(){
+ show("scr-end");
+ document.getElementById("score-txt").textContent=score+" / "+Q.length;
+ const r=score/Q.length;
+ let msg,sub;
+ if(r===1){msg="🏆 완벽해요! 부피·겉넓이 마스터!";sub="6단원을 완전히 정복했어요. 친구들을 도와주는 선생님이 되어 볼까요?";}
+ else if(r>=0.8){msg="🌟 훌륭해요!";sub="거의 다 왔어요. 틀린 문제만 다시 확인하면 완벽!";}
+ else if(r>=0.6){msg="👍 잘하고 있어요!";sub="기본은 탄탄해요. 틀린 영역의 학습 자료를 한 번 더 살펴보세요.";}
+ else{msg="💪 다시 도전해 봐요!";sub="괜찮아요. 각 차시 이론 자료를 복습하고 다시 풀면 분명 좋아질 거예요.";}
+ document.getElementById("grade-msg").textContent=msg;
+ document.getElementById("grade-sub").textContent=sub;
+ document.getElementById("review").innerHTML="<tr><th>번호</th><th>영역</th><th>결과</th></tr>"
+  +results.map(x=>`<tr><td>${x.n}</td><td>${x.area}</td><td><span class="pill ${x.ok?"o":"x"}">${x.ok?"정답":"오답"}</span></td></tr>`).join("");
+}
+</script>
+</body>
+</html>
